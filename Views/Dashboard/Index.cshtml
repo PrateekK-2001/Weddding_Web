@@ -1,0 +1,289 @@
+﻿@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between
+            align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">
+                    Welcome, @User.Identity!.Name! 👋
+                </h4>
+                <p class="text-muted small mb-0">
+                    Manage your wedding planning from here
+                </p>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4"
+                     style="border-radius:12px">
+                    <div class="d-flex justify-content-between
+                        align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">
+                                Inquiries Sent
+                            </p>
+                            <h3 class="fw-bold mb-0"
+                                style="color:#1565C0">
+                                @ViewBag.TotalInquiries
+                            </h3>
+                            <a href="/Dashboard/Inquiries"
+                               class="small"
+                               style="color:#1976D2">
+                                View all →
+                            </a>
+                        </div>
+                        <div style="width:52px;height:52px;
+                            border-radius:12px;
+                            background:#E3F2FD;
+                            color:#1976D2;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:22px">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4"
+                     style="border-radius:12px">
+                    <div class="d-flex justify-content-between
+                        align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">
+                                Saved Vendors
+                            </p>
+                            <h3 class="fw-bold mb-0 text-danger">
+                                @ViewBag.TotalWishlist
+                            </h3>
+                            <a href="/Wishlist"
+                               class="small"
+                               style="color:#1976D2">
+                                View wishlist →
+                            </a>
+                        </div>
+                        <div style="width:52px;height:52px;
+                            border-radius:12px;
+                            background:#FFEBEE;
+                            color:#C62828;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:22px">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4"
+                     style="border-radius:12px">
+                    <div class="d-flex justify-content-between
+                        align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">
+                                Reviews Written
+                            </p>
+                            <h3 class="fw-bold mb-0 text-warning">
+                                @ViewBag.TotalReviews
+                            </h3>
+                        </div>
+                        <div style="width:52px;height:52px;
+                            border-radius:12px;
+                            background:#FFF8E1;
+                            color:#F9A825;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:22px">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- RECENT INQUIRIES -->
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm"
+                     style="border-radius:12px">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between
+                            align-items-center mb-3">
+                            <h6 class="fw-bold mb-0">
+                                Recent Inquiries
+                            </h6>
+                            <a href="/Dashboard/Inquiries"
+                               class="btn btn-outline-primary btn-sm">
+                                View All
+                            </a>
+                        </div>
+
+                        @if (ViewBag.RecentInquiries != null &&
+                             ((IEnumerable<WeddingMarketPlace.Models.Inquiry>)
+                              ViewBag.RecentInquiries).Any())
+                        {
+                            @foreach (var inquiry in
+                                (IEnumerable<WeddingMarketPlace.Models.Inquiry>)
+                                ViewBag.RecentInquiries)
+                            {
+                                <div class="d-flex align-items-center
+                                    gap-3 p-3 rounded mb-2"
+                                     style="background:#F5F7FA">
+                                    <div style="width:42px;height:42px;
+                                        border-radius:50%;
+                                        background:#E3F2FD;
+                                        color:#1976D2;
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                        font-size:18px;
+                                        flex-shrink:0">
+                                        <i class="bi bi-shop"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <strong class="d-block small">
+                                            @inquiry.Vendor?.BusinessName
+                                        </strong>
+                                        <small class="text-muted">
+                                            @inquiry.Vendor?.Category?.Name •
+                                            @inquiry.CreatedAt
+                                            .ToString("dd MMM yyyy")
+                                        </small>
+                                    </div>
+                                    <div>
+                                        @switch (inquiry.Status)
+                                        {
+                                            case "New":
+                                                <span class="badge bg-warning text-dark">New</span>
+                                                break;
+                                            case "Responded":
+                                                <span class="badge bg-success">Replied</span>
+                                                break;
+                                            case "Converted":
+                                                <span class="badge" style="background:#1976D2;color:white">Booked</span>
+                                                break;
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <span style="font-size:40px">📩</span>
+                                <p class="text-muted mt-2 small">
+                                    No inquiries sent yet.
+                                    <a href="/Vendor/List">Browse vendors</a>
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAVED VENDORS -->
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm"
+                     style="border-radius:12px">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between
+                            align-items-center mb-3">
+                            <h6 class="fw-bold mb-0">
+                                Saved Vendors
+                            </h6>
+                            <a href="/Wishlist"
+                               class="btn btn-outline-primary btn-sm">
+                                View All
+                            </a>
+                        </div>
+
+                        @if (ViewBag.RecentWishlist != null &&
+                             ((IEnumerable<WeddingMarketPlace.Models.Wishlist>)
+                              ViewBag.RecentWishlist).Any())
+                        {
+                            @foreach (var item in
+                                (IEnumerable<WeddingMarketPlace.Models.Wishlist>)
+                                ViewBag.RecentWishlist)
+                            {
+                                <div class="d-flex align-items-center
+                                    gap-3 p-3 rounded mb-2"
+                                     style="background:#F5F7FA">
+                                    <div style="width:42px;height:42px;
+                                        border-radius:50%;
+                                        background:#FFEBEE;
+                                        color:#C62828;
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                        font-size:18px;
+                                        flex-shrink:0">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <strong class="d-block small">
+                                            @item.Vendor?.BusinessName
+                                        </strong>
+                                        <small class="text-muted">
+                                            @item.Vendor?.Category?.Name •
+                                            @item.Vendor?.City
+                                        </small>
+                                    </div>
+                                    <a href="/Vendor/Detail/@item.VendorId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <span style="font-size:40px">❤️</span>
+                                <p class="text-muted mt-2 small">
+                                    No saved vendors yet.
+                                    <a href="/Vendor/List">Browse vendors</a>
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="card border-0 shadow-sm mt-4"
+             style="border-radius:12px">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">Quick Links</h6>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="/Vendor/List"
+                       class="btn btn-primary px-4">
+                        <i class="bi bi-search me-1"></i>
+                        Browse Vendors
+                    </a>
+                    <a href="/Wishlist"
+                       class="btn btn-outline-danger px-4">
+                        <i class="bi bi-heart-fill me-1"></i>
+                        My Wishlist
+                    </a>
+                    <a href="/Dashboard/Inquiries"
+                       class="btn btn-outline-primary px-4">
+                        <i class="bi bi-chat-dots me-1"></i>
+                        My Inquiries
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

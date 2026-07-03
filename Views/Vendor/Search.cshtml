@@ -1,0 +1,184 @@
+﻿@model IEnumerable<WeddingMarketPlace.Models.Vendor>
+@{
+    ViewData["Title"] = "Search Results";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <!-- SEARCH BAR -->
+        <div class="card border-0 shadow-sm p-4 mb-4"
+             style="border-radius:12px">
+            <form action="/Vendor/Search" method="get">
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"
+                                   style="color:#1976D2"></i>
+                            </span>
+                            <input name="q"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Search vendors, categories..."
+                                   value="@ViewBag.SearchQuery"
+                                   style="border-left:0" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-geo-alt"
+                                   style="color:#1976D2"></i>
+                            </span>
+                            <input name="city"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="City"
+                                   value="@ViewBag.SearchCity"
+                                   style="border-left:0" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit"
+                                class="btn btn-primary w-100 fw-bold">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- RESULTS HEADER -->
+        <div class="d-flex justify-content-between
+            align-items-center mb-3">
+            <div>
+                <h5 class="fw-bold mb-0">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchQuery as string))
+                    {
+                        <text>Results for "@ViewBag.SearchQuery"</text>
+                    }
+                    else
+                    {
+                        <text>All Vendors</text>
+                    }
+                </h5>
+                <small class="text-muted">
+                    @Model.Count() vendors found
+                    @if (!string.IsNullOrEmpty(
+                        ViewBag.SearchCity as string))
+                    {
+                        <text>in @ViewBag.SearchCity</text>
+                    }
+                </small>
+            </div>
+            <a href="/Vendor/List"
+               class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-funnel me-1"></i>
+                Advanced Filters
+            </a>
+        </div>
+
+        <!-- RESULTS -->
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm
+                text-center py-5"
+                 style="border-radius:12px">
+                <span style="font-size:60px">🔍</span>
+                <h5 class="mt-3">No results found</h5>
+                <p class="text-muted">
+                    Try different keywords or
+                    <a href="/Vendor/List">browse all vendors</a>
+                </p>
+            </div>
+        }
+
+        <div class="row g-3">
+            @foreach (var vendor in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100"
+                         style="border-radius:12px;
+                        transition:transform 0.2s">
+                        @if (!string.IsNullOrEmpty(
+                            vendor.CoverPhotoUrl))
+                        {
+                            <img src="@vendor.CoverPhotoUrl"
+                                 class="card-img-top"
+                                 style="height:180px;
+                            object-fit:cover;
+                            border-radius:12px 12px 0 0"
+                                 alt="@vendor.BusinessName" />
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center
+                                justify-content-center"
+                                 style="height:180px;
+                                background:linear-gradient(135deg,#E3F2FD,#BBDEFB);
+                                border-radius:12px 12px 0 0">
+                                <span style="font-size:48px">💒</span>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <div class="d-flex align-items-start
+                                gap-2 mb-1">
+                                <h6 class="fw-bold mb-0 flex-grow-1">
+                                    @vendor.BusinessName
+                                </h6>
+                                <span style="background:#E3F2FD;
+                                    color:#1565C0;
+                                    font-size:11px;
+                                    padding:2px 8px;
+                                    border-radius:10px;
+                                    white-space:nowrap">
+                                    @vendor.Category?.Name
+                                </span>
+                            </div>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-geo-alt-fill"
+                                   style="color:#1976D2"></i>
+                                @vendor.City, @vendor.StateName
+                            </p>
+                            @if (vendor.TotalReviews > 0)
+                            {
+                                <div class="mb-2">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="bi bi-star-fill"
+                                           style="color:@(i <= vendor.AverageRating ? "#FFC107" : "#E0E0E0");
+                                        font-size:12px"></i>
+                                    }
+                                    <small class="text-muted ms-1">
+                                        (@vendor.TotalReviews)
+                                    </small>
+                                </div>
+                            }
+                            @if (vendor.StartingPrice.HasValue)
+                            {
+                                <p class="mb-0">
+                                    <strong style="color:#1976D2">
+                                        ₹@vendor.StartingPrice.Value
+                                        .ToString("N0")
+                                    </strong>
+                                    <small class="text-muted">
+                                        onwards
+                                    </small>
+                                </p>
+                            }
+                        </div>
+                        <div class="card-footer bg-white border-0
+                            pt-0 pb-3 px-3">
+                            <a href="/Vendor/Detail/@vendor.Id"
+                               class="btn btn-outline-primary
+                                btn-sm w-100">
+                                View Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

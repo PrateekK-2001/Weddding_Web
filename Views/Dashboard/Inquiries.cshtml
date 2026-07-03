@@ -1,0 +1,206 @@
+﻿@model IEnumerable<WeddingMarketPlace.Models.Inquiry>
+@{
+    ViewData["Title"] = "My Inquiries";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <div class="d-flex justify-content-between
+            align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">My Inquiries</h4>
+                <p class="text-muted small mb-0">
+                    @Model.Count() inquiries sent
+                </p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/Dashboard"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Dashboard
+                </a>
+                <a href="/Vendor/List"
+                   class="btn btn-primary">
+                    <i class="bi bi-search me-1"></i>
+                    Browse Vendors
+                </a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm
+                text-center py-5"
+                 style="border-radius:12px">
+                <span style="font-size:60px">📩</span>
+                <h5 class="mt-3">No inquiries yet</h5>
+                <p class="text-muted">
+                    Browse vendors and send inquiries to
+                    get started!
+                </p>
+                <a href="/Vendor/List"
+                   class="btn btn-primary px-4">
+                    Browse Vendors
+                </a>
+            </div>
+        }
+
+        @foreach (var inquiry in Model)
+        {
+            <div class="card border-0 shadow-sm mb-3"
+                 style="border-radius:12px">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8">
+
+                            <!-- Vendor Info -->
+                            <div class="d-flex align-items-center
+                                gap-3 mb-3">
+                                <div style="width:52px;height:52px;
+                                    border-radius:12px;
+                                    background:#E3F2FD;
+                                    color:#1976D2;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    font-size:24px">
+                                    <i class="bi bi-shop"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">
+                                        @inquiry.Vendor?.BusinessName
+                                    </h6>
+                                    <small class="text-muted">
+                                        @inquiry.Vendor?.Category?.Name •
+                                        @inquiry.Vendor?.City •
+                                        Sent on
+                                        @inquiry.CreatedAt
+                                        .ToString("dd MMM yyyy")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="p-3 rounded mb-3"
+                                 style="background:#F5F7FA">
+                                <small class="fw-bold text-muted
+                                    d-block mb-1">
+                                    YOUR MESSAGE
+                                </small>
+                                <p class="mb-0">@inquiry.Message</p>
+                            </div>
+
+                            <!-- Event Details -->
+                            @if (inquiry.EventDate.HasValue ||
+                                 inquiry.GuestCount.HasValue)
+                            {
+                                <div class="d-flex gap-3 flex-wrap">
+                                    @if (inquiry.EventDate.HasValue)
+                                    {
+                                        <span style="background:#E3F2FD;
+                                            color:#1565C0;
+                                            padding:4px 12px;
+                                            border-radius:20px;
+                                            font-size:13px">
+                                            📅 @inquiry.EventDate.Value
+                                            .ToString("dd MMM yyyy")
+                                        </span>
+                                    }
+                                    @if (inquiry.GuestCount.HasValue)
+                                    {
+                                        <span style="background:#E3F2FD;
+                                            color:#1565C0;
+                                            padding:4px 12px;
+                                            border-radius:20px;
+                                            font-size:13px">
+                                            👥 @inquiry.GuestCount guests
+                                        </span>
+                                    }
+                                </div>
+                            }
+
+                            <!-- Vendor Reply -->
+                            @if (!string.IsNullOrEmpty(
+                                inquiry.VendorReply))
+                            {
+                                <div class="mt-3 p-3 rounded"
+                                     style="background:#E8F5E9;
+                                    border-left:4px solid #4CAF50">
+                                    <small class="fw-bold
+                                        text-success
+                                        d-block mb-1">
+                                        <i class="bi bi-reply-fill"></i>
+                                        VENDOR REPLIED
+                                    </small>
+                                    <p class="mb-0 text-muted">
+                                        @inquiry.VendorReply
+                                    </p>
+                                    <small class="text-muted">
+                                        @inquiry.VendorReplyDate?
+                                        .ToString("dd MMM yyyy")
+                                    </small>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="mt-3 p-3 rounded"
+                                     style="background:#FFF8E1;
+                                    border-left:4px solid #FFC107">
+                                    <small class="fw-bold"
+                                           style="color:#F57F17">
+                                        <i class="bi bi-clock"></i>
+                                        Waiting for vendor reply...
+                                    </small>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Status & Actions -->
+                        <div class="col-md-4 d-flex flex-column
+                            align-items-end
+                            justify-content-between">
+                            <div class="text-end">
+                                @switch (inquiry.Status)
+                                {
+                                    case "New":
+                                        <span class="badge bg-warning text-dark px-3 py-2">
+                                            New
+                                        </span>
+                                        break;
+                                    case "Responded":
+                                        <span class="badge bg-success px-3 py-2">
+                                            Vendor Replied
+                                        </span>
+                                        break;
+                                    case "Converted":
+                                        <span class="badge px-3 py-2"
+                                              style="background:#1976D2;color:white">
+                                            Booked ✅
+                                        </span>
+                                        break;
+                                    case "Lost":
+                                        <span class="badge bg-secondary px-3 py-2">
+                                            Closed
+                                        </span>
+                                        break;
+                                }
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="/Vendor/Detail/@inquiry.VendorId"
+                                   class="btn btn-outline-primary btn-sm">
+                                    View Vendor
+                                </a>
+                                <a href="https://wa.me/?text=Hi @inquiry.Vendor?.BusinessName, following up on my inquiry"
+                                   target="_blank"
+                                   class="btn btn-success btn-sm">
+                                    <i class="bi bi-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,214 @@
+﻿@model IEnumerable<WeddingMarketPlace.Models.Review>
+@{
+    ViewData["Title"] = "Manage Reviews";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <div class="d-flex justify-content-between
+            align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Manage Reviews</h4>
+                <p class="text-muted small mb-0">
+                    Approve or remove reviews from families
+                </p>
+            </div>
+            <a href="/Admin" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left me-1"></i>Dashboard
+            </a>
+        </div>
+        <!-- STATUS TABS -->
+        <div class="card border-0 shadow-sm mb-3"
+             style="border-radius:12px">
+            <div class="card-body p-2">
+                <ul class="nav nav-pills gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewBag.CurrentStatus == null ? "active" : "")"
+                           href="/Admin/Reviews"
+                           style="@(ViewBag.CurrentStatus == null ? "background:#1976D2" : "color:#666")">
+                            All
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewBag.CurrentStatus == "Pending" ? "active" : "")"
+                           href="/Admin/Reviews?status=Pending"
+                           style="@(ViewBag.CurrentStatus == "Pending" ? "background:#1976D2" : "color:#666")">
+                            Pending
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewBag.CurrentStatus == "Approved" ? "active" : "")"
+                           href="/Admin/Reviews?status=Approved"
+                           style="@(ViewBag.CurrentStatus == "Approved" ? "background:#1976D2" : "color:#666")">
+                            Approved
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewBag.CurrentStatus == "Removed" ? "active" : "")"
+                           href="/Admin/Reviews?status=Removed"
+                           style="@(ViewBag.CurrentStatus == "Removed" ? "background:#1976D2" : "color:#666")">
+                            Removed
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REVIEWS LIST -->
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm
+                text-center py-5"
+                 style="border-radius:12px">
+                <span style="font-size:40px">⭐</span>
+                <p class="text-muted mt-2">No reviews found.</p>
+            </div>
+        }
+
+        @foreach (var review in Model)
+        {
+            <div class="card border-0 shadow-sm mb-3"
+                 style="border-radius:12px">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8">
+
+                            <!-- Reviewer Info -->
+                            <div class="d-flex align-items-center
+                                gap-3 mb-3">
+                                <div style="width:42px;height:42px;
+                                    border-radius:50%;
+                                    background:#E3F2FD;
+                                    color:#1976D2;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    font-weight:bold;
+                                    font-size:18px">
+                                    @review.ReviewerName[0]
+                                </div>
+                                <div>
+                                    <strong>@review.ReviewerName</strong>
+                                    <br />
+                                    <small class="text-muted">
+                                        Reviewing:
+                                        <strong>
+                                            @review.Vendor?.BusinessName
+                                        </strong>
+                                        •
+                                        @review.CreatedAt
+                                        .ToString("dd MMM yyyy")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Rating -->
+                            <div class="mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi bi-star-fill"
+                                       style="color:@(i <= review.Rating ? "#FFC107" : "#E0E0E0");font-size:16px"></i>
+                                }
+                                <span class="ms-2 fw-bold">
+                                    @review.Rating/5
+                                </span>
+                            </div>
+
+                            <!-- Review Text -->
+                            <div class="p-3 rounded"
+                                 style="background:#F5F7FA">
+                                <p class="mb-0 text-muted">
+                                    "@review.ReviewText"
+                                </p>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(
+                                review.RemovalReason))
+                            {
+                                <div class="mt-2 p-2 rounded"
+                                     style="background:#FFEBEE">
+                                    <small class="text-danger">
+                                        <i class="bi bi-x-circle"></i>
+                                        Removal reason:
+                                        @review.RemovalReason
+                                    </small>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Status & Actions -->
+                        <div class="col-md-4 d-flex flex-column
+                            align-items-end
+                            justify-content-between">
+                            <div>
+                                @switch (review.Status)
+                                {
+                                    case "Pending":
+                                        <span class="badge bg-warning text-dark px-3 py-2">
+                                            Pending
+                                        </span>
+                                        break;
+                                    case "Approved":
+                                        <span class="badge bg-success px-3 py-2">
+                                            Approved
+                                        </span>
+                                        break;
+                                    case "Removed":
+                                        <span class="badge bg-danger px-3 py-2">
+                                            Removed
+                                        </span>
+                                        break;
+                                }
+                            </div>
+
+                            <div class="d-flex gap-2 mt-3">
+                                @if (review.Status == "Pending")
+                                {
+                                    <form asp-action="ApproveReview"
+                                          asp-controller="Admin"
+                                          method="post">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@review.Id" />
+                                        <button class="btn btn-success btn-sm px-3">
+                                            <i class="bi bi-check-lg"></i>
+                                            Approve
+                                        </button>
+                                    </form>
+
+                                    <form asp-action="RemoveReview"
+                                          asp-controller="Admin"
+                                          method="post">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@review.Id" />
+                                        <button class="btn btn-danger btn-sm px-3"
+                                                onclick="return confirm('Remove this review?')">
+                                            <i class="bi bi-x-lg"></i>
+                                            Remove
+                                        </button>
+                                    </form>
+                                }
+                                @if (review.Status == "Approved")
+                                {
+                                    <form asp-action="RemoveReview"
+                                          asp-controller="Admin"
+                                          method="post">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@review.Id" />
+                                        <button class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Remove this review?')">
+                                            Remove
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

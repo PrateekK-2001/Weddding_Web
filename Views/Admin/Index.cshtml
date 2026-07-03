@@ -1,0 +1,168 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .stat-card { border:none;border-radius:12px;transition:transform 0.2s; }
+    .stat-card:hover { transform:translateY(-3px); }
+    .stat-icon { width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px; }
+</style>
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Admin Dashboard</h4>
+                <p class="text-muted small mb-0">Welcome back! Here's what's happening today.</p>
+            </div>
+            <span class="badge" style="background:#E3F2FD;color:#1565C0;padding:8px 14px;border-radius:20px;font-size:13px">
+                <i class="bi bi-shield-check"></i> Admin
+            </span>
+        </div>
+
+        <!-- STATS CARDS ROW 1 -->
+        <div class="row g-3 mb-3">
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total Vendors</p>
+                            <h3 class="fw-bold mb-0" style="color:#1565C0">@ViewBag.TotalVendors</h3>
+                            <small class="text-success"><i class="bi bi-check-circle"></i> @ViewBag.ActiveVendors active</small>
+                        </div>
+                        <div class="stat-icon" style="background:#E3F2FD;color:#1976D2">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Pending Approval</p>
+                            <h3 class="fw-bold mb-0 text-warning">@ViewBag.PendingVendors</h3>
+                            <small><a href="/Admin/Vendors?status=Pending" style="color:#1976D2">Review now →</a></small>
+                        </div>
+                        <div class="stat-icon" style="background:#FFF8E1;color:#F9A825">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total Inquiries</p>
+                            <h3 class="fw-bold mb-0 text-success">@ViewBag.TotalInquiries</h3>
+                            <small class="text-muted">all time</small>
+                        </div>
+                        <div class="stat-icon" style="background:#E8F5E9;color:#2E7D32">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Pending Reviews</p>
+                            <h3 class="fw-bold mb-0 text-danger">@ViewBag.PendingReviews</h3>
+                            <small><a href="/Admin/Reviews?status=Pending" style="color:#1976D2">Moderate →</a></small>
+                        </div>
+                        <div class="stat-icon" style="background:#FFEBEE;color:#C62828">
+                            <i class="bi bi-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Categories</p>
+                            <h3 class="fw-bold mb-0" style="color:#1565C0">@ViewBag.TotalCategories</h3>
+                        </div>
+                        <div class="stat-icon" style="background:#E3F2FD;color:#1976D2">
+                            <i class="bi bi-grid"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total Cities</p>
+                            <h3 class="fw-bold mb-0" style="color:#1565C0">@ViewBag.TotalCities</h3>
+                        </div>
+                        <div class="stat-icon" style="background:#E3F2FD;color:#1976D2">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Total Reviews</p>
+                            <h3 class="fw-bold mb-0" style="color:#1565C0">@ViewBag.TotalReviews</h3>
+                        </div>
+                        <div class="stat-icon" style="background:#E3F2FD;color:#1976D2">
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="card border-0 shadow-sm" style="border-radius:12px">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">Quick Actions</h6>
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a href="/Admin/Vendors?status=Pending" class="text-decoration-none">
+                            <div class="card border-0 p-3 text-center" style="background:#E3F2FD;border-radius:10px">
+                                <i class="bi bi-person-check fs-3" style="color:#1976D2"></i>
+                                <small class="fw-bold d-block mt-1" style="color:#1565C0">Approve Vendors</small>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/Admin/Vendors" class="text-decoration-none">
+                            <div class="card border-0 p-3 text-center" style="background:#E8F5E9;border-radius:10px">
+                                <i class="bi bi-shop fs-3" style="color:#2E7D32"></i>
+                                <small class="fw-bold d-block mt-1" style="color:#2E7D32">All Vendors</small>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/Admin/Reviews" class="text-decoration-none">
+                            <div class="card border-0 p-3 text-center" style="background:#FFF8E1;border-radius:10px">
+                                <i class="bi bi-star fs-3" style="color:#F9A825"></i>
+                                <small class="fw-bold d-block mt-1" style="color:#F57F17">Manage Reviews</small>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/Category" class="text-decoration-none">
+                            <div class="card border-0 p-3 text-center" style="background:#FCE4EC;border-radius:10px">
+                                <i class="bi bi-grid fs-3" style="color:#C62828"></i>
+                                <small class="fw-bold d-block mt-1" style="color:#B71C1C">Categories</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

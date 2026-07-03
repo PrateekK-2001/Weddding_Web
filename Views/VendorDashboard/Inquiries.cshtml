@@ -1,0 +1,151 @@
+@model IEnumerable<WeddingMarketPlace.Models.Inquiry>
+@{
+    ViewData["Title"] = "My Inquiries";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Inquiries</h4>
+                <p class="text-muted small mb-0">@Model.Count() total inquiries for @ViewBag.VendorName</p>
+            </div>
+            <a href="/VendorDashboard/Index/@ViewBag.VendorId" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm text-center py-5" style="border-radius:12px">
+                <span style="font-size:60px">📩</span>
+                <h5 class="mt-3">No inquiries yet</h5>
+                <p class="text-muted">Once families contact you, inquiries will appear here.</p>
+            </div>
+        }
+
+        @foreach (var inquiry in Model)
+        {
+            <div class="card border-0 shadow-sm mb-3" style="border-radius:12px">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3"
+                     style="border-radius:12px 12px 0 0;border-bottom:1px solid #f0f0f0">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width:42px;height:42px;border-radius:50%;background:#E3F2FD;color:#1976D2;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px">
+                            @inquiry.FamilyName[0]
+                        </div>
+                        <div>
+                            <strong>@inquiry.FamilyName</strong>
+                            <span class="text-muted ms-2 small"><i class="bi bi-telephone"></i> @inquiry.FamilyPhone</span>
+                            <br />
+                            <small class="text-muted">@inquiry.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        @switch (inquiry.Status)
+                        {
+                            case "New":
+                                <span class="badge bg-warning text-dark">New</span>
+                                break;
+                            case "Responded":
+                                <span class="badge bg-success">Responded</span>
+                                break;
+                            case "Converted":
+                                <span class="badge" style="background:#1976D2;color:white">Converted</span>
+                                break;
+                            case "Lost":
+                                <span class="badge bg-danger">Lost</span>
+                                break;
+                        }
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8">
+
+                            <!-- Message -->
+                            <div class="p-3 rounded mb-3" style="background:#F5F7FA">
+                                <small class="fw-bold text-muted d-block mb-1">MESSAGE</small>
+                                <p class="mb-0">@inquiry.Message</p>
+                            </div>
+
+                            <!-- Event Details -->
+                            <div class="row g-2 mb-3">
+                                @if (inquiry.EventDate.HasValue)
+                                {
+                                    <div class="col-md-4">
+                                        <div class="p-2 rounded" style="background:#E3F2FD">
+                                            <small class="text-muted d-block">Event Date</small>
+                                            <strong style="color:#1565C0">@inquiry.EventDate.Value.ToString("dd MMM yyyy")</strong>
+                                        </div>
+                                    </div>
+                                }
+                                @if (inquiry.GuestCount.HasValue)
+                                {
+                                    <div class="col-md-4">
+                                        <div class="p-2 rounded" style="background:#E3F2FD">
+                                            <small class="text-muted d-block">Guests</small>
+                                            <strong style="color:#1565C0">@inquiry.GuestCount</strong>
+                                        </div>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(inquiry.BudgetRange))
+                                {
+                                    <div class="col-md-4">
+                                        <div class="p-2 rounded" style="background:#E3F2FD">
+                                            <small class="text-muted d-block">Budget</small>
+                                            <strong style="color:#1565C0">@inquiry.BudgetRange</strong>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Vendor Reply -->
+                            @if (!string.IsNullOrEmpty(inquiry.VendorReply))
+                            {
+                                <div class="p-3 rounded" style="background:#E8F5E9;border-left:4px solid #4CAF50">
+                                    <small class="fw-bold text-success d-block mb-1"><i class="bi bi-reply-fill"></i> Your Reply</small>
+                                    <p class="mb-0 text-muted">@inquiry.VendorReply</p>
+                                    <small class="text-muted">@inquiry.VendorReplyDate?.ToString("dd MMM yyyy")</small>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Status Update -->
+                            <form asp-action="UpdateStatus" asp-controller="VendorDashboard" method="post" class="mb-3">
+                                <input type="hidden" name="inquiryId" value="@inquiry.Id" />
+                                <input type="hidden" name="vendorId" value="@ViewBag.VendorId" />
+                                <label class="form-label small fw-bold text-muted">UPDATE STATUS</label>
+                                <select name="status" class="form-select form-select-sm mb-2">
+                                    <option value="New" selected="@(inquiry.Status == "New")">New</option>
+                                    <option value="Responded" selected="@(inquiry.Status == "Responded")">Responded</option>
+                                    <option value="Converted" selected="@(inquiry.Status == "Converted")">Converted</option>
+                                    <option value="Lost" selected="@(inquiry.Status == "Lost")">Lost</option>
+                                </select>
+                                <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                                    Update Status
+                                </button>
+                            </form>
+
+                            <!-- Reply Form -->
+                            @if (string.IsNullOrEmpty(inquiry.VendorReply))
+                            {
+                                <form asp-action="Reply" asp-controller="VendorDashboard" method="post">
+                                    <input type="hidden" name="inquiryId" value="@inquiry.Id" />
+                                    <input type="hidden" name="vendorId" value="@ViewBag.VendorId" />
+                                    <label class="form-label small fw-bold text-muted">SEND REPLY</label>
+                                    <textarea name="reply" class="form-control form-control-sm mb-2"
+                                              rows="3" placeholder="Write your reply..." required></textarea>
+                                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                                        <i class="bi bi-send me-1"></i>Send Reply
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,115 @@
+﻿@model IEnumerable<WeddingMarketPlace.Models.City>
+@{
+    ViewData["Title"] = "Cities";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Cities — @ViewBag.StateName</h4>
+        <a href="/State/Index" class="btn btn-outline-secondary">
+            ← Back to States
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @* Add City Form *@
+    <div class="card mb-4">
+        <div class="card-body">
+            <h6>Add New City</h6>
+            <form asp-action="Create" asp-controller="City" method="post"
+                  class="row g-2">
+                <input type="hidden" name="StateId" value="@ViewBag.StateId" />
+                <div class="col-md-4">
+                    <input name="Name" class="form-control"
+                           placeholder="City name" required />
+                </div>
+                <div class="col-md-2">
+                    <div class="form-check mt-2">
+                        <input type="checkbox" name="IsDefault"
+                               value="true" class="form-check-input" />
+                        <label class="form-check-label">Default</label>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary">
+                        Add City
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @* Cities List *@
+    @foreach (var city in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <div>
+                    <strong>@city.Name</strong>
+                    @if (city.IsDefault)
+                    {
+                        <span class="badge bg-primary ms-2">Default</span>
+                    }
+                    @if (!city.IsActive)
+                    {
+                        <span class="badge bg-secondary ms-2">Disabled</span>
+                    }
+                </div>
+                <form asp-action="Delete" asp-controller="City"
+                      method="post" class="d-inline"
+                      onsubmit="return confirm('Delete this city?')">
+                    <input type="hidden" name="id" value="@city.Id" />
+                    <button type="submit"
+                            class="btn btn-sm btn-danger">
+                        Delete
+                    </button>
+                </form>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">Localities:</small>
+                <div class="mt-1">
+                    @foreach (var locality in city.Localities)
+                    {
+                        <span class="badge bg-light text-dark border me-1">
+                            @locality.Name
+                            <form asp-action="DeleteLocality"
+                                  asp-controller="City"
+                                  method="post" class="d-inline">
+                                <input type="hidden" name="id"
+                                       value="@locality.Id" />
+                                <input type="hidden" name="stateId"
+                                       value="@ViewBag.StateId" />
+                                <button type="submit"
+                                        class="btn-close"
+                                        style="font-size:8px">
+                                </button>
+                            </form>
+                        </span>
+                    }
+                </div>
+
+                @* Add Locality Form *@
+                <form asp-action="AddLocality" asp-controller="City"
+                      method="post" class="row g-2 mt-2">
+                    <input type="hidden" name="cityId" value="@city.Id" />
+                    <input type="hidden" name="stateId"
+                           value="@ViewBag.StateId" />
+                    <div class="col-md-3">
+                        <input name="name" class="form-control form-control-sm"
+                               placeholder="Add locality" required />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-success">
+                            + Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>

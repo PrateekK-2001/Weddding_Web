@@ -1,0 +1,55 @@
+﻿@model IEnumerable<WeddingMarketPlace.Models.State>
+@{
+    ViewData["Title"] = "States";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>States</h4>
+        <a href="/State/Create" class="btn btn-primary">+ Add State</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>State Name</th>
+                <th>Slug</th>
+                <th>Total Cities</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var state in Model)
+            {
+                <tr>
+                    <td>@state.Name</td>
+                    <td>@state.Slug</td>
+                    <td>@state.Cities.Count</td>
+                    <td>
+                        <a href="/City/Index/@state.Id"
+                           class="btn btn-sm btn-info">View Cities</a>
+
+                        <form asp-action="Delete" asp-controller="State"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('Are you sure?')">
+                            <input type="hidden" name="id" value="@state.Id" />
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

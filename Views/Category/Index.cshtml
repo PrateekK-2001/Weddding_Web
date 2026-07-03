@@ -1,0 +1,72 @@
+@model IEnumerable<WeddingMarketPlace.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div style="background:#F5F7FA;min-height:90vh;padding:30px 0">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Categories</h4>
+                <p class="text-muted small mb-0">Manage vendor categories</p>
+            </div>
+            <a href="/Category/Create" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>Add Category
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm" style="border-radius:12px">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead style="background:#E3F2FD">
+                        <tr>
+                            <th class="px-4 py-3" style="border:none;color:#1565C0">Name</th>
+                            <th class="py-3" style="border:none;color:#1565C0">Slug</th>
+                            <th class="py-3" style="border:none;color:#1565C0">Order</th>
+                            <th class="py-3" style="border:none;color:#1565C0">Status</th>
+                            <th class="py-3 pe-4" style="border:none;color:#1565C0">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td class="px-4 py-3"><strong>@category.Name</strong></td>
+                                <td class="py-3"><code>@category.Slug</code></td>
+                                <td class="py-3">@category.DisplayOrder</td>
+                                <td class="py-3">
+                                    @if (category.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Disabled</span>
+                                    }
+                                </td>
+                                <td class="py-3 pe-4">
+                                    <a href="/Category/Edit/@category.Id" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                                    <form asp-action="Toggle" asp-controller="Category" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@category.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning me-1">
+                                            @(category.IsActive ? "Disable" : "Enable")
+                                        </button>
+                                    </form>
+                                    <form asp-action="Delete" asp-controller="Category" method="post" class="d-inline"
+                                          onsubmit="return confirm('Are you sure?')">
+                                        <input type="hidden" name="id" value="@category.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-4 text-muted">No categories found.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

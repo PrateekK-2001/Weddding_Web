@@ -1,0 +1,258 @@
+@{
+    ViewData["Title"] = "Find Wedding Vendors";
+}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container text-center">
+        <p class="mb-2" style="font-size:14px;letter-spacing:2px;opacity:0.85;text-transform:uppercase">
+            India's #1 Wedding Planning Platform
+        </p>
+        <h1 class="fw-bold mb-3" style="font-size:46px;text-shadow:0 2px 8px rgba(0,0,0,0.3)">
+            Your Wedding, Your Way
+        </h1>
+        <p class="mb-4 fs-5" style="opacity:0.9">
+            Find the best wedding vendors with thousands of trusted reviews
+        </p>
+
+        <!-- SEARCH BAR -->
+        <form action="/Vendor/List" method="get"
+              class="hero-search row g-2 justify-content-center mb-4"
+              style="max-width:700px;margin:0 auto">
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">Select vendor type</option>
+                    @if (ViewBag.Categories != null)
+                    {
+                        @foreach (var cat in (IEnumerable<WeddingMarketPlace.Models.Category>)ViewBag.Categories)
+                        {
+                            <option value="@cat.Slug">@cat.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select name="city" class="form-select">
+                    <option value="">Select city</option>
+                    @if (ViewBag.Cities != null)
+                    {
+                        @foreach (var city in (IEnumerable<WeddingMarketPlace.Models.City>)ViewBag.Cities)
+                        {
+                            <option value="@city.Name">@city.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn w-100 fw-bold" style="height:52px;background:#fff;color:#1976D2;font-size:16px;border-radius:8px">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form>
+
+        <!-- POPULAR SEARCHES -->
+        <div class="popular-searches">
+            <span style="opacity:0.75;font-size:13px">Popular: </span>
+            <a href="/Vendor/List?category=photographers">Wedding Photographers</a> &nbsp;|&nbsp;
+            <a href="/Vendor/List?category=wedding-venues">Banquet Halls</a> &nbsp;|&nbsp;
+            <a href="/Vendor/List?category=makeup-artists">Bridal Makeup</a> &nbsp;|&nbsp;
+            <a href="/Vendor/List?category=caterers">Catering Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<section style="background:#1565C0;color:white;padding:18px 0">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6">
+                <h4 class="fw-bold mb-0">500+</h4>
+                <small style="opacity:0.8">Verified Vendors</small>
+            </div>
+            <div class="col-md-3 col-6">
+                <h4 class="fw-bold mb-0">10,000+</h4>
+                <small style="opacity:0.8">Happy Couples</small>
+            </div>
+            <div class="col-md-3 col-6">
+                <h4 class="fw-bold mb-0">50+</h4>
+                <small style="opacity:0.8">Cities Covered</small>
+            </div>
+            <div class="col-md-3 col-6">
+                <h4 class="fw-bold mb-0">25,000+</h4>
+                <small style="opacity:0.8">Reviews</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Browse by <span>Category</span></h2>
+            <p class="text-muted">Everything you need for your perfect wedding</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            @if (ViewBag.Categories != null)
+            {
+                @foreach (var category in (IEnumerable<WeddingMarketPlace.Models.Category>)ViewBag.Categories)
+                {
+                    <div class="col-6 col-md-3">
+                        <a href="/Vendor/List?category=@category.Slug" class="text-decoration-none">
+                            <div class="card category-card text-center p-4 h-100 shadow-sm">
+                                <div class="card-body py-2">
+                                    <div class="category-icon">
+                                        @switch (category.Slug)
+                                        {
+                                            case "wedding-venues": <text>🏛️</text> break;
+                                            case "photographers": <text>📷</text> break;
+                                            case "caterers": <text>🍽️</text> break;
+                                            case "decorators": <text>🌸</text> break;
+                                            case "makeup-artists": <text>💄</text> break;
+                                            case "mehendi-artists": <text>🎨</text> break;
+                                            case "djs-music": <text>🎵</text> break;
+                                            case "wedding-planners": <text>📋</text> break;
+                                            default: <text>💒</text> break;
+                                        }
+                                    </div>
+                                    <h6 class="mb-0 fw-bold" style="color:#222">@category.Name</h6>
+                                    @if (!string.IsNullOrEmpty(category.Description))
+                                    {
+                                        <small class="text-muted">@category.Description</small>
+                                    }
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED VENDORS -->
+<section class="py-5" style="background:#F5F7FA">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured <span>Vendors</span></h2>
+            <p class="text-muted">Top rated vendors trusted by thousands of couples</p>
+        </div>
+        <div class="row g-4">
+            @if (ViewBag.FeaturedVendors != null)
+            {
+                @foreach (var vendor in (IEnumerable<WeddingMarketPlace.Models.Vendor>)ViewBag.FeaturedVendors)
+                {
+                    <div class="col-md-3">
+                        <div class="card vendor-card shadow-sm h-100">
+                            <div style="position:relative">
+                                @if (!string.IsNullOrEmpty(vendor.CoverPhotoUrl))
+                                {
+                                    <img src="@vendor.CoverPhotoUrl" class="card-img-top"
+                                         style="height:200px;object-fit:cover;border-radius:12px 12px 0 0"
+                                         alt="@vendor.BusinessName" />
+                                }
+                                else
+                                {
+                                    <div class="d-flex align-items-center justify-content-center"
+                                         style="height:200px;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border-radius:12px 12px 0 0">
+                                        <span style="font-size:50px">💒</span>
+                                    </div>
+                                }
+                                <span style="position:absolute;top:10px;left:10px;background:#1976D2;color:white;font-size:11px;padding:3px 10px;border-radius:20px">
+                                    @vendor.Category?.Name
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-1">@vendor.BusinessName</h6>
+                                <p class="text-muted small mb-2">
+                                    <i class="bi bi-geo-alt-fill" style="color:#1976D2"></i>
+                                    @vendor.City, @vendor.StateName
+                                </p>
+                                @if (vendor.TotalReviews > 0)
+                                {
+                                    <div class="mb-2">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi bi-star-fill" style="color:@(i <= vendor.AverageRating ? "#FFC107" : "#E0E0E0");font-size:12px"></i>
+                                        }
+                                        <small class="text-muted ms-1">(@vendor.TotalReviews)</small>
+                                    </div>
+                                }
+                                @if (vendor.StartingPrice.HasValue)
+                                {
+                                    <p class="mb-0">
+                                        <strong style="color:#1976D2">₹@vendor.StartingPrice.Value.ToString("N0")</strong>
+                                        <small class="text-muted"> onwards</small>
+                                    </p>
+                                }
+                            </div>
+                            <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+                                <a href="/Vendor/Detail/@vendor.Id" class="btn btn-outline-primary btn-sm w-100">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="/Vendor/List" class="btn btn-primary px-5 py-2">
+                View All Vendors <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why Choose <span>Us?</span></h2>
+            <p class="text-muted">We make wedding planning simple, trusted and affordable</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm p-4 text-center h-100" style="border-radius:12px;border-top:4px solid #1976D2 !important">
+                    <div style="font-size:42px;margin-bottom:12px">✅</div>
+                    <h6 class="fw-bold">Verified Vendors</h6>
+                    <p class="text-muted small mb-0">All vendors verified by our team before listing on the platform</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm p-4 text-center h-100" style="border-radius:12px;border-top:4px solid #1976D2 !important">
+                    <div style="font-size:42px;margin-bottom:12px">⭐</div>
+                    <h6 class="fw-bold">Trusted Reviews</h6>
+                    <p class="text-muted small mb-0">Real reviews from real couples who actually booked and used the services</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm p-4 text-center h-100" style="border-radius:12px;border-top:4px solid #1976D2 !important">
+                    <div style="font-size:42px;margin-bottom:12px">💰</div>
+                    <h6 class="fw-bold">Best Prices</h6>
+                    <p class="text-muted small mb-0">Compare prices from multiple vendors and find the best fit for your budget</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm p-4 text-center h-100" style="border-radius:12px;border-top:4px solid #1976D2 !important">
+                    <div style="font-size:42px;margin-bottom:12px">📞</div>
+                    <h6 class="fw-bold">Easy Contact</h6>
+                    <p class="text-muted small mb-0">Contact vendors directly via inquiry form or WhatsApp in one click</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VENDOR CTA -->
+<section class="py-5" style="background:linear-gradient(135deg,#1565C0,#1976D2);color:white">
+    <div class="container text-center">
+        <h3 class="fw-bold mb-2">Are you a Wedding Vendor?</h3>
+        <p class="mb-4" style="opacity:0.85;font-size:17px">
+            Join thousands of vendors and reach couples planning their dream wedding
+        </p>
+        <a href="/Vendor/Register" class="btn btn-light btn-lg fw-bold px-5" style="color:#1976D2;border-radius:30px">
+            <i class="bi bi-shop"></i> List Your Business for FREE
+        </a>
+    </div>
+</section>

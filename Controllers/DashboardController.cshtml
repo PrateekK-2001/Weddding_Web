@@ -1,0 +1,75 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WeddingMarketPlace.Data;
+
+using Microsoft.AspNetCore.Authorization;
+
+namespace WeddingMarketPlace.Controllers
+{
+    [Authorize]
+    public class DashboardController : Controller
+    {
+private readonly ApplicationDbContext _context;
+
+public DashboardController(ApplicationDbContext context)
+{
+_context = context;
+}
+
+// GET: /Dashboard
+public async Task<IActionResult>
+Index()
+{
+var userName = User.Identity!.Name!;
+
+// Total inquiries sent
+ViewBag.TotalInquiries = await _context.Inquiries
+.CountAsync(i => i.FamilyName == userName);
+
+// Total wishlist items
+ViewBag.TotalWishlist = await _context.Wishlists
+.CountAsync(w => w.FamilyName == userName);
+
+// Total reviews written
+ViewBag.TotalReviews = await _context.Reviews
+.CountAsync(r => r.ReviewerName == userName);
+
+// Recent inquiries (last 5)
+ViewBag.RecentInquiries = await _context.Inquiries
+.Where(i => i.FamilyName == userName)
+.Include(i => i.Vendor)
+.ThenInclude(v => v!.Category)
+.OrderByDescending(i => i.CreatedAt)
+.Take(5)
+.ToListAsync();
+
+// Recent wishlist (last 4)
+ViewBag.RecentWishlist = await _context.Wishlists
+.Where(w => w.FamilyName == userName)
+.Include(w => w.Vendor)
+.ThenInclude(v => v!.Category)
+.OrderByDescending(w => w.CreatedAt)
+.Take(4)
+.ToListAsync();
+
+return View();
+}
+
+// GET: /Dashboard/Inquiries
+public async Task<IActionResult>
+Inquiries()
+{
+var userName = User.Identity!.Name!;
+
+var inquiries = await _context.Inquiries
+.Where(i => i.FamilyName == userName)
+.Include(i => i.Vendor)
+.ThenInclude(v => v!.Category)
+.OrderByDescending(i => i.CreatedAt)
+.ToListAsync();
+
+return View(inquiries);
+}
+}
+}

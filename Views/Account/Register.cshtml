@@ -1,0 +1,338 @@
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div style="background:#F5F7FA;min-height:90vh; padding:40px 0">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold" style="color:#1565C0">
+                        Create Account
+                    </h3>
+                    <p class="text-muted">
+                        Join WedMarketPlace and start planning your dream wedding
+                    </p>
+                </div>
+
+                <div class="card border-0 shadow-sm" style="border-radius:16px">
+                    <div class="card-body p-4">
+
+                        <form action="/Account/Register"
+                              method="post"
+                              autocomplete="off"
+                              id="registerForm">
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-3">
+                                <label class="form-label fw-500">
+                                    Full Name *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-person" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="fullName"
+                                           type="text"
+                                           class="form-control"
+                                           placeholder="Enter your full name"
+                                           required
+                                           autocomplete="new-password"
+                                           style="border-left:0" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-500">
+                                    Email Address *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-envelope" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="email"
+                                           type="email"
+                                           class="form-control"
+                                           placeholder="name@gmail.com"
+                                           required
+                                           autocomplete="new-password"
+                                           style="border-left:0" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-500">
+                                    Phone Number *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-telephone" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="phone"
+                                           type="text"
+                                           class="form-control"
+                                           placeholder="10 digit number"
+                                           pattern="[0-9]{10}"
+                                           maxlength="10"
+                                           oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                                           required
+                                           autocomplete="new-password"
+                                           style="border-left:0" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-500">
+                                    City *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-geo-alt" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="city"
+                                           type="text"
+                                           class="form-control"
+                                           placeholder="e.g. Jaipur"
+                                           required
+                                           autocomplete="new-password"
+                                           style="border-left:0" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-500">
+                                    Password *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-lock" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="password"
+                                           type="password"
+                                           id="password"
+                                           class="form-control"
+                                           placeholder="Min 6 characters"
+                                           required
+                                           minlength="6"
+                                           autocomplete="new-password"
+                                           style="border-left:0" />
+                                </div>
+
+                                <div id="passwordError"
+                                     style="display:none;
+                                    margin-top:8px;
+                                    padding:12px 16px;
+                                    background:#FFEBEE;
+                                    border:1px solid #EF9A9A;
+                                    border-radius:8px;
+                                    font-size:13px;
+                                    color:#C62828;
+                                    animation:slideDown 0.3s ease">
+                                    <strong>
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                        Password format must contain:
+                                    </strong>
+                                    <div id="errList" style="margin-top:6px">
+                                    </div>
+                                </div>
+
+                                <div id="passwordSuccess"
+                                     style="display:none;
+                                    margin-top:8px;
+                                    padding:10px 16px;
+                                    background:#E8F5E9;
+                                    border:1px solid #A5D6A7;
+                                    border-radius:8px;
+                                    font-size:13px;
+                                    color:#2E7D32;
+                                    animation:slideDown 0.3s ease">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    <strong>Password is strong!</strong>
+                                </div>
+                            </div>
+
+                            <div class="mb-4" id="confirmSection">
+                                <label class="form-label fw-500">
+                                    Confirm Password *
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white">
+                                        <i class="bi bi-lock-fill" style="color:#1976D2"></i>
+                                    </span>
+                                    <input name="confirmPassword"
+                                           type="password"
+                                           id="confirmPassword"
+                                           class="form-control"
+                                           placeholder="Re-enter password"
+                                           required
+                                           disabled
+                                           autocomplete="new-password"
+                                           style="border-left:0; background:#f0f0f0" />
+                                </div>
+                                <small id="matchMsg" style="display:none"></small>
+                                <small id="confirmHint" class="text-muted">
+                                    Complete password requirements first
+                                </small>
+                            </div>
+
+                            <button type="submit"
+                                    id="submitBtn"
+                                    class="btn btn-primary w-100 py-2 fw-bold mb-3"
+                                    style="border-radius:10px"
+                                    disabled>
+                                <i class="bi bi-person-plus me-1"></i>
+                                Create Account
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-muted small mb-2">
+                                    Already have an account?
+                                    <a href="/Account/Login" style="color:#1976D2; font-weight:600">
+                                        Login here
+                                    </a>
+                                </p>
+                                <p class="text-muted small mb-0">
+                                    Are you a vendor?
+                                    <a href="/Vendor/Register" style="color:#1976D2; font-weight:600">
+                                        Register your business
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    // Force form fields to be empty when the page loads
+    window.onload = function() {
+        document.getElementById('registerForm').reset();
+    };
+
+    var pwd = document.getElementById('password');
+    var cpwd = document.getElementById('confirmPassword');
+    var matchMsg = document.getElementById('matchMsg');
+    var confirmHint = document.getElementById('confirmHint');
+    var submitBtn = document.getElementById('submitBtn');
+    var passwordError = document.getElementById('passwordError');
+    var passwordSuccess = document.getElementById('passwordSuccess');
+    var errList = document.getElementById('errList');
+
+    // Real-time password validation as user types
+    function validatePassword() {
+        var val = pwd.value;
+
+        // If field is completely empty, hide popups and reset
+        if (val.length === 0) {
+            passwordError.style.display = 'none';
+            passwordSuccess.style.display = 'none';
+            pwd.style.borderColor = '';
+
+            cpwd.disabled = true;
+            cpwd.value = '';
+            cpwd.style.background = '#f0f0f0';
+            confirmHint.style.display = 'block';
+            matchMsg.style.display = 'none';
+            submitBtn.disabled = true;
+            return;
+        }
+
+        var hasLength = val.length >= 6;
+        var hasUpper = /[A-Z]/.test(val);
+        var hasLower = /[a-z]/.test(val);
+        var hasNumber = /[0-9]/.test(val);
+
+        var allValid = hasLength && hasUpper && hasLower && hasNumber;
+
+        if (allValid) {
+            // All rules passed
+            cpwd.disabled = false;
+            cpwd.style.background = '#fff';
+            confirmHint.style.display = 'none';
+            pwd.style.borderColor = '#198754';
+            passwordError.style.display = 'none';
+            passwordSuccess.style.display = 'block';
+        } else {
+            // Build dynamic error popup content
+            var errors = [];
+            if (!hasLength) errors.push('❌ At least 6 characters');
+            if (!hasUpper) errors.push('❌ One uppercase letter (A-Z)');
+            if (!hasLower) errors.push('❌ One lowercase letter (a-z)');
+            if (!hasNumber) errors.push('❌ One number (0-9)');
+
+            errList.innerHTML = errors.join('<br>');
+
+            // Rules not met
+            cpwd.disabled = true;
+            cpwd.value = '';
+            cpwd.style.background = '#f0f0f0';
+            confirmHint.style.display = 'block';
+            matchMsg.style.display = 'none';
+            submitBtn.disabled = true;
+
+            pwd.style.borderColor = '#dc3545';
+            passwordError.style.display = 'block';
+            passwordSuccess.style.display = 'none';
+        }
+    }
+
+    // Show popup immediately when focused so they know the format
+    pwd.addEventListener('focus', function () {
+        if(pwd.value.length === 0) {
+            var defaultErrors = [
+                '❌ At least 6 characters',
+                '❌ One uppercase letter (A-Z)',
+                '❌ One lowercase letter (a-z)',
+                '❌ One number (0-9)'
+            ];
+            errList.innerHTML = defaultErrors.join('<br>');
+            passwordError.style.display = 'block';
+        }
+    });
+
+    // Validate on every keystroke
+    pwd.addEventListener('input', validatePassword);
+
+    // Check if confirm matches password
+    function checkMatch() {
+        if (cpwd.value.length > 0) {
+            if (pwd.value !== cpwd.value) {
+                matchMsg.style.display = 'block';
+                matchMsg.textContent = '❌ Passwords do not match!';
+                matchMsg.className = 'text-danger small';
+                cpwd.style.borderColor = '#dc3545';
+                submitBtn.disabled = true;
+            } else {
+                matchMsg.style.display = 'block';
+                matchMsg.textContent = '✅ Passwords match!';
+                matchMsg.className = 'text-success small';
+                cpwd.style.borderColor = '#198754';
+                submitBtn.disabled = false;
+            }
+        } else {
+            matchMsg.style.display = 'none';
+            cpwd.style.borderColor = '';
+            submitBtn.disabled = true;
+        }
+    }
+
+    cpwd.addEventListener('input', checkMatch);
+</script>
